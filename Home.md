@@ -4,8 +4,8 @@ Here you can learn about current and upcoming games as well as information about
 
 ## supported games
 Here you can find list of supported (table-)top-level games
-1. Lotto
-2. Preference
-3. Durak(google it)
-4. Cheat(Game)
-5. Mafia(Card game, not the PC one =))
+* Lotto
+* Preference
+* Durak(google it)
+* Cheat(Game)
+* Mafia(Card game, not the PC one =))
