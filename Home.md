@@ -4,7 +4,7 @@ Here you can learn about current and upcoming games as well as information about
 
 ## supported games
 Here you can find list of supported (table-)top-level games
-* Lotto
+* [Lotto](https://github.com/JetBrains/p2p-games/wiki/Lotto)
 * Preference
 * Durak(google it)
 * Cheat(Game)
