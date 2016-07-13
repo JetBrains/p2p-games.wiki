@@ -9,7 +9,20 @@ Game primitives - are games, that don't require user interaction. Mostly used fo
 
 ## Moo Game
 This is almost a joke. Game proceeds as follows:
-* All players perform handshake (send empty message)
-* All players say "Moo"
-* All players verify, that they receive "Moo" from all other players
-* All players end the game
+
+1. All players perform handshake (send empty message)
+2. All players say "Moo"
+3. All players verify, that they receive "Moo" from all other players
+4. All players end the game
+
+## Random Number Game
+Random Number Game(RNG) - is one of the most used game primitives. It's purpose is to decide a fair common random number modulo N between players. Game has following states
+
+1. All players perform handshake (send empty message)
+2. All players pick their private random number
+3. All players broadcast hash of their (Salted) number
+4. All players broadcast their number as well as the salt they used in step 3
+5. Common random number - sum of random numbers of all players modulo N
+
+## Random Deck Game
+Random Deck Game 
