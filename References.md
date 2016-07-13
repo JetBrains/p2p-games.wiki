@@ -1,2 +1,2 @@
-* [Card Shuffling Protocol](http://www.clee.kr/thesis.pdf)
+* [Mental Poker Protocol](http://www.clee.kr/thesis.pdf)
 * [P2P encryption](https://www.researchgate.net/publication/233390846_An_Efficient_Encryption_Algorithm_for_P2P_Networks_Robust_Against_Man-in-the-Middle_Adversary)
