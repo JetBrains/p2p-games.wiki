@@ -15,3 +15,6 @@ Full list of supported messages:
     - GameInitMessage - initate the game
     - GameStateMessage - all information, that can be used for state transition
     - GameEndMessage - claim, that the game has ended
+
+# Dispatcher
+P2PGames uses NIO, so all messages except direct requests are processed asynchronously. That is achieved via Dispatcher/Sevices. Basically - sort of message broker, that is adapted for this project. Any part of application can register a service(listener) for different top level message. Each service is a dispatcher itself (that means, that nested routing is supported)
