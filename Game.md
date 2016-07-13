@@ -3,10 +3,10 @@ Game - is an obstruction for every ingame protocol for communication between pla
 * Top Level Games - games, that expect interraction with user. Usually such games don't have a return value
 * Game Primitives - games, that don't require user interaction and serve for sole purpose of conducting common computation between players
 
-**Game Primitives**:
+### Game Primitives
 See this [link](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives)
 
-**Top Level Games**
+### Top Level Games
 * [Lotto](https://github.com/JetBrains/p2p-games/wiki/Lotto)
 * [Preference] - Work in progress
 * [Durak]
