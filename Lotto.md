@@ -11,7 +11,10 @@ GUI is as simple as this game: just a [Swing](https://wikipedia.org/wiki/Swing) 
 Game starts with handshake between all users of given [Chat](https://github.com/JetBrains/p2p-games/wiki/Chat)
 
 After that game proceeds with following steps:
-1  Each player picks a Ticket via [GUI](https://github.com/JetBrains/p2p-games/wiki/Lotto#gui)
-2  Each player broadcasts hash of his (Salted) Ticket to all other players
-3  Players agree on common random number via [Random Number Game]
- 
+
+
+1. Each player picks a Ticket via [GUI](https://github.com/JetBrains/p2p-games/wiki/Lotto#gui)
+2. Each player broadcasts hash of his (Salted) Ticket to all other players
+3. Players agree on common random number via [Random Number Game]
+4. Step 3 is repeated untill someone(possybly, several players) claims his victory sending everyone his ticked and it's salt(that was used for hashing)
+5. All other players verify this ticked and agree/disagree on his victory 
