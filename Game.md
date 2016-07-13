@@ -4,10 +4,7 @@ Game - is an obstruction for every ingame protocol for communication between pla
 * Game Primitives - games, that don't require user interaction and serve for sole purpose of conducting common computation between players
 
 **Game Primitives**:
-* Moo Game 
-* Random Number Game
-* Random Deck Game
-* Deck Shuffle Game
+See this [link](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives)
 
 **Top Level Games**
 * [Lotto](https://github.com/JetBrains/p2p-games/wiki/Lotto)
