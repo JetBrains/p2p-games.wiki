@@ -17,5 +17,5 @@ After that game proceeds with following steps:
 2. Each player broadcasts hash of his (Salted) Ticket to all other players
 3. If two or more players got the same set of number - repeat step 2
 3. Players agree on common random number via [Random Number Game]
-4. Step 3 is repeated untill someone(possybly, several players) claims his victory sending everyone his ticked and it's salt(that was used for hashing)
+4. Step 3 is repeated untill someone(possybly, several players) claims his victory sending everyone his ticket and it's salt(that was used for hashing)
 5. All other players verify this ticked and agree/disagree on his victory 
