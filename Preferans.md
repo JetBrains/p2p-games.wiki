@@ -9,6 +9,7 @@ Full set of rules for that game can be found [here](https://en.wikipedia.org/wik
 
 ## GUI
 Graphics is implemented with [libgdx](https://libgdx.badlogicgames.com/)
+
 Game has two modes - 2D and 3D.  
 
 ## Controls
