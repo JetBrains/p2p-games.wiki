@@ -25,6 +25,7 @@ E - strafe down
 To select a card - click on it. To play it - click on selected cards
 
 Use middle mouse button to zoom location poited by mouse position
+Use SPACE to toggle zoom
 
 TAB - to show scoreboard
 
