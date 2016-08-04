@@ -9,6 +9,6 @@ See this [link](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives)
 ### Top Level Games
 * [Lotto](https://github.com/JetBrains/p2p-games/wiki/Lotto)
 * [Preference](https://github.com/JetBrains/p2p-games/wiki/Preferans)
-* [Durak]
+* Durak - Maybe Later
 * [Cheat(Game)]
 * [Mafia]
