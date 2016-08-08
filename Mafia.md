@@ -26,6 +26,11 @@ Game consists of several rounds. One round can be divided in following phases:
     4. [Doctor(II)](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
 3. [Round results]
 
+
+let `N` denote total number of players
+let `M` denote total number of mafia players
+
+
 ## Game Initialization
 At this stage roles should be distributed among players and some secrets are shared
 ### RSA handshakes
@@ -37,9 +42,6 @@ Now player `i` can encode a message with RSA public key of user `j` and only lat
 In the beginning players agree on set of `Roles`, where `Roles[i]` denote a single point on elliptic curve, that correspond to some role (all innocents must have different roles). I.E `Roles[0]` - mafia, `Roles[1]` - doctor, `Roles[2]` - detective, all the rest are innocents
 
 Now deck creation appears:
-
-let `N` denote total number of players
-let `M` denote total number of mafia players
 
 Vector of IV is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
 
@@ -124,7 +126,7 @@ Players decide, whom to kill this day. Straight-forward commitment scheme: playe
 # Night Phase
 During night phase alot of decisions must be made in secret
 ## Doctor(I)
-Doctor - role that can heal a player. He must make a decision BEFORE mafia's choice is known, but reveal it AFTER. Also Doctor identity must remain unknown. To do that - we use [Secure Multiplary Sum](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum) over our elliptic curve. 
+Doctor - role that can heal a player. He must make a decision BEFORE mafia's choice is known, but reveal it AFTER. Also Doctor identity must remain unknown. To do that - we use [Secure Multiplary Sum for anonimizatoin](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) over our elliptic curve. 
 ## Detective
 ### Target Choice
 ### Role Revealing
@@ -135,4 +137,15 @@ Doctor - role that can heal a player. He must make a decision BEFORE mafia's cho
 
 # Other
 ## Secure Multiparty Sum
+Simpliest of secure multiparty communications: 
+
+Each player has an integer input `p[i]`, players want to compute `sum over i of p[i]`. 
+
+Algorithm:
+
+- Each player splits `p[i]` into set of N random integers `p'[i][j]` such, that `sum over j of p'[i][j] = p[i]`
+- Player `i` sends `p'[i][j]` to player `j` over secure channel
+- Each player computes sum of all values passed to him and broadcasts it
+- Sum of breadcasted values is the final output
+
 ### Secure Multiparty Sum for anonymization
