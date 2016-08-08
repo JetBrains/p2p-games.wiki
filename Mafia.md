@@ -126,7 +126,7 @@ Players decide, whom to kill this day. Straight-forward commitment scheme: playe
 # Night Phase
 During night phase alot of decisions must be made in secret
 ## Doctor(I)
-Doctor - role that can heal a player. He must make a decision BEFORE mafia's choice is known, but reveal it AFTER. Also Doctor identity must remain unknown. To do that - we use [Secure Multiplary Sum for anonimizatoin](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) over our elliptic curve. 
+Doctor - role that can heal a player. He must make a decision BEFORE mafia's choice is known, but reveal it AFTER. Also Doctor identity must remain unknown. To do that - we use [Secure Multiplary Sum for anonimizatoin](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) .  
 ## Detective
 ### Target Choice
 ### Role Revealing
@@ -155,6 +155,14 @@ Asume, player `c` is supposed to broadcast some integer value `X` to everyone el
 - Each player generates a random int `R[i]`, slats it and broadcasts `Hash(R[i] + Salt[i])`
 - Players run [SMS](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum), where `c` inputs `R[c] + X` and everyone else input `R[i]` and get V as output
 - They reveal `R[i], Salt[i]`
-- Each player computes broadcasted message `V - R`, where `R = sum over i R[i]`
+- Each player computes broadcasted message `X = V - R`, where `R = sum over i R[i]`
 
 NB: If `c` notices that `V-R != c`, that he claims, that someone cheated and game stops. For `c` - no reason to cheat in this protocol, he could've just give another `X` as input
+
+### Secure Multiparty Sum for anonymization on Elliptic curve
+
+Almost the same as [this](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) with a slight difference in [SMS](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum) algorithm: 
+
+(notation from [SMS](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum))
+
+instead of broadcasting `p'[i][j]` and computing sum over integer field, we broadcast `p'[i][j] * g` and compute sum over elliptic curve. As a result each player gets `X*g` as result value
