@@ -4,6 +4,7 @@ Mafia - popular [card game](https://en.wikipedia.org/wiki/Mafia_(party_game)), t
 
 First of all [Game initialization](https://github.com/JetBrains/p2p-games/wiki/Mafia#game-initialization) is 
 performed:
+
 1. [RSA handshakes]
 2. [Role distribution]
 3. [Creating Id's]
