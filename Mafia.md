@@ -35,7 +35,7 @@ let `M` denote total number of mafia players
 ## Game Initialization
 At this stage roles should be distributed among players and some secrets are shared
 ### RSA handshakes
-Each player creates his own RSA key pair and broadcasts his public key.
+Each player creates his own RSA key pair and broadcasts his public parameters.
 After this step all players have their own RSA engine. 
 
 Now player `i` can encode a message with RSA public key of user `j` and only latter can read the result. So, basically, each pair of users now has their own secure channel (when needed)
@@ -44,7 +44,7 @@ In the beginning players agree on set of `Roles`, where `Roles[i]` denote a sing
 
 Now deck creation appears:
 
-Vector of IV is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
+Vector of `IV` is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
 
 - At first there is vector `V[0] = (g, g, g, ..., g)` - `N` times in total. Where g is the generator of our elliptic curve
 - player `i=1..N` takes `V[i-1]` as input. generates his own vector of `N` random numbers `X[i]`, which satisfies following condition:
@@ -74,10 +74,14 @@ NB: if at least one player was honest, after this we get a shuffled deck of card
 
 NB: if at least one player was honest, no one known `X[i]` part of `Card[i]`.
 
-Cards and dealt evenly and all users exchange keys. Now everyone knows his Role and IV. All mafias have same IV.
+Cards and dealt evenly and all users exchange keys. Now everyone knows his `Role` and `IV`. All mafias have same `IV`.
 
 ### Creating Id's
-Each player creates his own random `Id[i]` - 192-bit random number (approx. order of elliptic curve group)
+Each player creates his own random `Id[i]` - 192-bit random number (approx. order of elliptic curve group).
+
+Following conditions must hold:
+- `for all i, j: Id[i] != Id[j]`
+- `for all i, j: Id[i] != 2*Id[j]`
 
 ### Sharing secrets
 each player creates his own secret value `t[i]` - denoting, whether he is a mafia or not:
@@ -140,9 +144,23 @@ Detective is a role, that can check, wether target is mafia or not. Main challen
 ### Target Choice
 Absolutely the same as choosing target for Doctor, that is performing actions described [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctori) and [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
 ### Role Revealing
+Using notation from [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#sharing-secrets)
 
+1. Detective create a new RSA key-pair
+2. Using [SMSfA](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) Detective broadcast to everyone public parameters created in step 1
+3. Using [SMSfAEC](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization-on-elliptic-curve)  Detective broadcasts `K[target] * Id[target]`, so all players receive `gid = K[target] * Id[target] * g`
+4. Each player finds secrets marked with `gid`, that he [holds](https://github.com/JetBrains/p2p-games/wiki/Mafia#sharing-secrets), Encrypts them with rsa parameters aquired from step 2 and broadcasts result
+5. Detective and only detective is able to decode messages sent on step 4. He decodes them, calculates the sum `Q` and checks, wether  `Q = Id[target] * g` or `Q = 2 * Id[taget] * g`. 
+
+If both checks failed - someone tried to interfere(cheat)
+
+NB: If each player holds at least one piece of each other player secret  N - 1 players must cooperate to find out roles (At least looks like it).
 ## Mafia
+Mafia should decide whick player to kill. 
+
+TODO - there is a more reliable algorithm, but fon now this must suffice
 ### Communication
+Each player, that is mafia holds the same value of [`IV`](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution). 
 ### Voting
 ## Doctor(II)
 After mafia choice is known, doctor can finally publish it's heal target. 
@@ -153,7 +171,7 @@ Steps 3-4 of [SMSfA](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-mu
 
 
 # Other
-## Secure Multiparty Sum
+## Secure Multiparty Sum (SMS)
 Simpliest of secure multiparty communications: 
 
 Each player has an integer input `p[i]`, players want to compute `sum over i of p[i]`. 
@@ -165,7 +183,7 @@ Algorithm:
 - Each player computes sum of all values passed to him and broadcasts it
 - Sum of breadcasted values is the final output
 
-### Secure Multiparty Sum for anonymization
+### Secure Multiparty Sum for anonymization (SMSfA)
 
 Asume, player `c` is supposed to broadcast some integer value `X` to everyone else, without them knowning his identity. Following protocol allows achieve this goal (sort of):
 
@@ -176,7 +194,7 @@ Asume, player `c` is supposed to broadcast some integer value `X` to everyone el
 
 NB: If `c` notices that `V-R != c`, that he claims, that someone cheated and game stops. For `c` - no reason to cheat in this protocol, he could've just give another `X` as input
 
-### Secure Multiparty Sum for anonymization on Elliptic curve
+### Secure Multiparty Sum for anonymization on Elliptic curve (SMSfAEC)
 
 Almost the same as [this](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) with a slight difference in [SMS](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum) algorithm: 
 
