@@ -125,3 +125,4 @@ NB: there is a possibility, that all of secrets that were given to Detective bel
 ## Mafia
 ### Communication
 ### Voting
+## Doctor(II)
