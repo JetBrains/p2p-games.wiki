@@ -74,3 +74,5 @@ Cards and dealt evenly and all users exchange keys. Now everyone knows his Role 
 
 ### Creating Id's
 Each player creates his own random `Id[i]` - 192-bit random number (approx. order of elliptic curve group)
+
+### Sharing secrets
