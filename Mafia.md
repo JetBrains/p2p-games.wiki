@@ -87,10 +87,25 @@ Now player `i` splits `t[i]` into a shared secret: Random vector `R[i]`, so, tha
 Now a circular communication is performed, computing two vectors: 
 
 - In the beginning `A[0] = B[0] = () - empty`
-- User `i` ferforms following actions:
+- User `i` performs following actions:
     1. Appends `R[i]` to the `A[i-1]`
     2. Appends to the `B[i-1]` value `(Id[i], Id[i], ... Id[i]) - Id[i] repeaten N times`
     3. picks random encryption key `s[i]`
     4. Encrypts everything in A[i], B[i] with s[i]
 
-After this step we have two vector of length `N^2`. In each vector values `iN..(i+1)N-1` are encrypted with `s[i]s[i+1]...s[N]`
+After this step we have two vector of length `N^2`. In each vector values `(i-1)N..iN-1` are encrypted with `s[i]s[i+1]...s[N]`
+
+Now we transform this vectors:
+- At the beginning we have `C[0] = A[N], D[0] = B[N]`
+- User `i` performs following actions:
+    1. Decrypts elements `(i-1)N..iN-1` of `C[i-1]` with `s[i]` storing `T[i]` as result
+    2. Encrypts elements `0..N^2-1` of `T[i]` with new keys `s'[i]` which gives `C[i]`
+    3. Decrypts elements `(i-1)N..iN-1` of `D[i-1]` with `s[i]` resulting in `Q[i]`
+    4. If user `i` is the detective - multiplies `Q[i]` by vector `TK` (see description below) storing result in `U[i]`
+    5. Encrypts elements `0..N^2-1` of `U[i]` with new keys `s'[i]` which gives `D[i]` 
+
+Vector `TK` - basically encrypts all ids with keys only known to the detective. `TK[iN+j] = K[i]`, where `K` - is a random vector of keys known only to the detective
+
+Now we treat these secretes as cards and shuffle vector of pairs `S[i] = (C[i], D[i])` the same way as we did with roles [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution) .  These secretes are dealt evenly among players (`N` to each player).
+
+NB: there is a possibility, that all of secrets that were given to Detective belong to each player(so he gets sort of 'free check'). But possibility of this about `(N^2 choose N)` which is about 1 in 50000 for five players. If we splet secret in 4N pices - possibility is less then 10^(-28)
