@@ -124,6 +124,7 @@ Players decide, whom to kill this day. Straight-forward commitment scheme: playe
 # Night Phase
 During night phase alot of decisions must be made in secret
 ## Doctor(I)
+Doctor - role that can heal a player. He must make a decision BEFORE mafia's choice is known, but reveal it AFTER. Also Doctor identity must remain unknown. To do that - we use [Secure Multiplary Sum](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum) over our elliptic curve. 
 ## Detective
 ### Target Choice
 ### Role Revealing
@@ -134,3 +135,4 @@ During night phase alot of decisions must be made in secret
 
 # Other
 ## Secure Multiparty Sum
+### Secure Multiparty Sum for anonymization
