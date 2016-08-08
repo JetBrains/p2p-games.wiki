@@ -28,6 +28,7 @@ Game consists of several rounds. One round can be divided in following phases:
 
 
 let `N` denote total number of players
+
 let `M` denote total number of mafia players
 
 
@@ -39,18 +40,18 @@ After this step all players have their own RSA engine.
 
 Now player `i` can encode a message with RSA public key of user `j` and only latter can read the result. So, basically, each pair of users now has their own secure channel (when needed)
 ### Role distribution
-In the beginning players agree on set of `Roles`, where `Roles[i]` denote a single point on elliptic curve, that correspond to some role (all innocents must have different roles). I.E `Roles[0]` - mafia, `Roles[1]` - doctor, `Roles[2]` - detective, all the rest are innocents
+In the beginning players agree on set of `Roles`, where `Roles[i]` denote a single point on elliptic curve, that corresponds to some role (all innocents must have different roles). I.E `Roles[0]` - mafia, `Roles[1]` - doctor, `Roles[2]` - detective, all the rest are innocents
 
 Now deck creation appears:
 
 Vector of IV is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
 
-- At first there is vector `V[0] = (g, g, g, ..., g)` - `N` times on total. Where g is the generator of our elliptic curve
+- At first there is vector `V[0] = (g, g, g, ..., g)` - `N` times in total. Where g is the generator of our elliptic curve
 - player `i=1..N` takes `V[i-1]` as input. generates his own vector of `N` random numbers `X[i]`, which satisfies following condition:
 
-`X[i][0] = X[i][1] = ... = X[i][M]`
+    `X[i][0] = X[i][1] = ... = X[i][M]`
 
-and his cipher key `s[i]`(Integer). Then he outputs `V[i] = s[i]\(V[i-1] * X[i])`
+    and his cipher key `s[i]`(Integer). Then he outputs `V[i] = s[i]\(V[i-1] * X[i])`
 
 Player `N` outputs `V[N] = sX`, where s - is multiplication `s[1]*s[1]...s[N]`, and X is a vector of random points on the curve
 
