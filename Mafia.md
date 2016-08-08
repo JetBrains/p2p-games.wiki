@@ -2,7 +2,12 @@
 
 Mafia - popular [card game](https://en.wikipedia.org/wiki/Mafia_(party_game)), that involves verbal communication. 
 
-First of all [Game initialization] is performed
+First of all [Game initialization](https://github.com/JetBrains/p2p-games/wiki/Mafia#game-initialization) is 
+performed:
+1. [RSA handshakes]
+2. [Role distribution]
+3. [Creating Id's]
+4. [Sharing secrets]
 
 Game consists of several rounds. One round can be divided in following phases:
 
@@ -24,3 +29,16 @@ At this stage roles should be distributed among players and some secrets are sha
 ### RSA handshakes
 Each player creates his own RSA key pair and broadcasts his public key.
 After this step all players have their own RSA engine. 
+
+Now player `i` can encode a message with RSA public key of user `j` and only latter can read the result. So, basically, each pair of users now has their own secure channel (when needed)
+### Role distribution
+In the beginning players agree on set of `Roles`, where `Roles[i]` denote a single point on elliptic curve, that correspond to some role (all innocents must have different roles). I.E `Roles[0]` - mafia, `Roles[1]` - doctor, `Roles[2]` - detective, all the rest are innocents
+
+Now deck creation appears:
+
+let `N` denote total number of players
+
+Vector of IV is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
+
+- At first there is vector V[0] = (g, g, g, ..., g) - n times on total. Where g is the generator of our elliptic curve
+- player i=1..N takes V[i-1] as input. generates his own vector of n random points X[i], and his cipher key s[i]. Then he outputs V[i] = s[i](V[i-1] * X[i])
