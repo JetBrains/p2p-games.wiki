@@ -135,8 +135,11 @@ we only run first two steps of [SMSfA](https://github.com/JetBrains/p2p-games/wi
 Algorithm is put on-hold and continued [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
 
 ## Detective
+Detective is a role, that can check, wether target is mafia or not. Main challenges are to keep detective identity a secret as well as his target.
 ### Target Choice
+Absolutely the same as chosing target for Doctor, that is performing actions described [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctori) and [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
 ### Role Revealing
+
 ## Mafia
 ### Communication
 ### Voting
