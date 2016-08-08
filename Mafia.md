@@ -59,9 +59,9 @@ Now we shuffle roles:
 
 Initial vector of roles is 
 
-`R[0] = (Roles[0] - repeated M times, Roles[1], Roles[2], .. Roles[N-M+1])`
+- `R[0] = (Roles[0] - repeated M times, Roles[1], Roles[2], .. Roles[N-M+1])`
 
-each player multiplies R by his values `s[i]` having `R[i]`. In the end we have `R[N] = sR[0]`
+- each player multiplies R by his values `s[i]` having `R[i]`. In the end we have `R[N] = sR[0]`
 
 Now a card - is a pair `Card[i] = (R[0][i], X[i])`
 
