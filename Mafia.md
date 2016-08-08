@@ -179,7 +179,13 @@ Mafias use [SMSfAEC](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-mu
 
 Algorithm is run over triples of ints:
 - All innocents input three random values `(r[i][0], r[i][1], r[i][2])`
-- Mafia use this to vote: if `j` is mafia he inputs `(r[j][0] + Id[target], r[j][1] + 2* Id[target], r[j][2] + 3*Id[target])`
+- Mafia use this to vote: if `j` is mafia he inputs `(r[j][0] + Id[target], r[j][1] + Id[target], r[j][2] + Id[target])`
+- We get as a result `R[0] = R[1] = R[2] = sum over i Id[target_i]`, where `target_i` - target chosen by i-th mafia
+- We compute `T[i] = R[i] * inv(m)` - which gives us average vote of mafia
+    - If all `T[i]` are equal to `Id[k]` for some `k` - all mafia agreed on killing user 'k'. If someone from mafia disagrees - cheat took place. Beacause if there are approx 10^77 point on our EC, the probability of two random vectors of three points colliding - extreemely low
+    - If there is no such 'k' - then Mafia couln't agree. [Communication] step is repeated(https://github.com/JetBrains/p2p-games/wiki/Mafia#communication)
+
+
 ## Doctor(II)
 After mafia choice is known, doctor can finally publish it's heal target. 
 
