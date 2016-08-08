@@ -5,8 +5,8 @@ Mafia - popular [card game](https://en.wikipedia.org/wiki/Mafia_(party_game)), t
 First of all [Game initialization](https://github.com/JetBrains/p2p-games/wiki/Mafia#game-initialization) is 
 performed:
 
-1. [RSA handshakes]
-2. [Role distribution]
+1. [RSA handshakes](https://github.com/JetBrains/p2p-games/wiki/Mafia#rsa-handshakes)
+2. [Role distribution](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution)
 3. [Creating Id's]
 4. [Sharing secrets]
 
@@ -71,3 +71,5 @@ NB: if at least one player was honest, after this we get a shuffled deck of card
 NB: if at least one player was honest, no one known `X[i]` part of `Card[i]`.
 
 Cards and dealt evenly and all users exchange keys. Now everyone knows his Role and IV. All mafias have same IV.
+
+### Creating Id's
