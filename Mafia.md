@@ -183,7 +183,7 @@ Algorithm is run over triples of ints:
 - We get as a result `R[0] = R[1] = R[2] = sum over i Id[target_i]`, where `target_i` - target chosen by i-th mafia
 - We compute `T[i] = R[i] * inv(m)` - which gives us average vote of mafia
     - If all `T[i]` are equal to `Id[k]` for some `k` - all mafia agreed on killing user 'k'. If someone from mafia disagrees - cheat took place. Beacause if there are approx 10^77 point on our EC, the probability of two random vectors of three points colliding - extreemely low
-    - If there is no such 'k' - then Mafia couln't agree. [Communication] step is repeated(https://github.com/JetBrains/p2p-games/wiki/Mafia#communication)
+    - If there is no such 'k' - then Mafia couln't agree. [Communication](https://github.com/JetBrains/p2p-games/wiki/Mafia#communication) step is repeated
 
 
 ## Doctor(II)
