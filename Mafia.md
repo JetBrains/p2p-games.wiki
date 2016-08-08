@@ -122,7 +122,7 @@ During day phase players participate in open discussion, and then openly vote wh
 ## Comminication Phase
 During that phase players exchange messages. Simpliest way is to use [chat](https://github.com/JetBrains/p2p-games/wiki/Chat). Other option is to use [audio channel]
 ## Open voting for person to kill
-Players decide, whom to kill this day. Straight-forward commitment scheme: players chose, whom they want to kill, salt it and broadcast hash through open channel. After everyone received messages with hashes - reveal votes and salts
+Players decide, whom to kill this day. Straight-forward commitment scheme: players choose, whom they want to kill, salt it and broadcast hash through open channel. After everyone received messages with hashes - reveal votes and salts
 # Night Phase
 During night phase alot of decisions must be made in secret
 ## Doctor(I)
@@ -137,7 +137,7 @@ Algorithm is put on-hold and continued [here](https://github.com/JetBrains/p2p-g
 ## Detective
 Detective is a role, that can check, wether target is mafia or not. Main challenges are to keep detective identity a secret as well as his target.
 ### Target Choice
-Absolutely the same as chosing target for Doctor, that is performing actions described [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctori) and [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
+Absolutely the same as choosing target for Doctor, that is performing actions described [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctori) and [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
 ### Role Revealing
 
 ## Mafia
