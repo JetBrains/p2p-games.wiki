@@ -109,3 +109,5 @@ Vector `TK` - basically encrypts all ids with keys only known to the detective. 
 Now we treat these secretes as cards and shuffle vector of pairs `S[i] = (C[i], D[i])` the same way as we did with roles [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution) .  These secretes are dealt evenly among players (`N` to each player).
 
 NB: there is a possibility, that all of secrets that were given to Detective belong to each player(so he gets sort of 'free check'). But possibility of this about `(N^2 choose N)` which is about 1 in 50000 for five players. If we splet secret in 4N pices - possibility is less then 10^(-28)
+
+//TODO
