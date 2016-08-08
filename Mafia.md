@@ -111,13 +111,18 @@ Now we treat these secretes as cards and shuffle vector of pairs `S[i] = (C[i], 
 
 After that step each player knows N secrets. But he doesn't know, who do this parts belong to: he known only points `Id[i] * K[i] * g`
 
-NB: there is a possibility, that all of secrets that were given to Detective belong to each player(so he gets sort of 'free check'). But possibility of this about `(N^2 choose N)` which is about 1 in 50000 for five players. If we splet secret in 4N pices - possibility is less then 10^(-28)
+NB: there is a possibility, that all of secrets that were given to Detective belong to each player(so he gets sort of 'free check'). But possibility of this about `(N^2 choose N)` which is about 1 in 50000 for five players. If we split secret in 4N pices - possibility is less then 10^(-28)
 
+NB: or we can give each player a secret for each key `Id[i] * K[i] *g`. This way each player holds a part of the secret for all other users, but doesn't know which secret corresponds to which player
 
 # Day Phase
+During day phase players participate in open discussion, and then openly vote whom to kill
 ## Comminication Phase
+During that phase players exchange messages. Simpliest way is to use [chat](https://github.com/JetBrains/p2p-games/wiki/Chat). Other option is to use [audio channel]
 ## Open voting for person to kill
+Players decide, whom to kill this day. Straight-forward commitment scheme: players chose, whom they want to kill, salt it and broadcast hash through open channel. After everyone received messages with hashes - reveal votes and salts
 # Night Phase
+During night phase alot of decisions must be made in secret
 ## Doctor(I)
 ## Detective
 ### Target Choice
@@ -126,3 +131,6 @@ NB: there is a possibility, that all of secrets that were given to Detective bel
 ### Communication
 ### Voting
 ## Doctor(II)
+
+# Other
+## Secure Multiparty Sum
