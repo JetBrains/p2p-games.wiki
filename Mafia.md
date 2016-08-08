@@ -23,7 +23,7 @@ Game consists of several rounds. One round can be divided in following phases:
     3. [Mafia](https://github.com/JetBrains/p2p-games/wiki/Mafia#mafia-1)
         1. [Communication](https://github.com/JetBrains/p2p-games/wiki/Mafia#communication)
         2. [Voting](https://github.com/JetBrains/p2p-games/wiki/Mafia#voting)
-    4. [Doctor(II)]
+    4. [Doctor(II)](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
 3. [Round results]
 
 ## Game Initialization
