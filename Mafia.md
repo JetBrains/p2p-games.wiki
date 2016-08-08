@@ -7,7 +7,7 @@ performed:
 
 1. [RSA handshakes](https://github.com/JetBrains/p2p-games/wiki/Mafia#rsa-handshakes)
 2. [Role distribution](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution)
-3. [Creating Id's]
+3. [Creating Id's](https://github.com/JetBrains/p2p-games/wiki/Mafia#creating-ids)
 4. [Sharing secrets]
 
 Game consists of several rounds. One round can be divided in following phases:
@@ -73,3 +73,4 @@ NB: if at least one player was honest, no one known `X[i]` part of `Card[i]`.
 Cards and dealt evenly and all users exchange keys. Now everyone knows his Role and IV. All mafias have same IV.
 
 ### Creating Id's
+Each player creates his own random `Id[i]` - 192-bit random number (approx. order of elliptic curve group)
