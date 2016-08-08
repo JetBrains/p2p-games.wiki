@@ -126,7 +126,14 @@ Players decide, whom to kill this day. Straight-forward commitment scheme: playe
 # Night Phase
 During night phase alot of decisions must be made in secret
 ## Doctor(I)
-Doctor - role that can heal a player. He must make a decision BEFORE mafia's choice is known, but reveal it AFTER. Also Doctor identity must remain unknown. To do that - we use [Secure Multiplary Sum for anonimizatoin](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) .  
+Doctor - role that can heal a player. He must make a decision BEFORE mafia's choice is known, but reveal it AFTER. Also Doctor identity must remain unknown. To do that - we use [Secure Multiplary Sum for anonimizatoin on EC](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization-on-elliptic-curve) for doctor to broadcast `Id[c]` - id of player, that doctor wants to heal.
+
+To be precise - we won't finish algorithm here:  
+
+we only run first two steps of [SMSfA](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization)
+
+Algorithm is put on-hold and continued [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctorii)
+
 ## Detective
 ### Target Choice
 ### Role Revealing
@@ -134,6 +141,12 @@ Doctor - role that can heal a player. He must make a decision BEFORE mafia's cho
 ### Communication
 ### Voting
 ## Doctor(II)
+After mafia choice is known, doctor can finally publish it's heal target. 
+
+Basically, we winish, what we started [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctori)
+
+Steps 3-4 of [SMSfA](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization) are performed, so now everyone can compute, whom did doctor heal. To be precide they know `Id[target] * g`, but target could be found using linear search
+
 
 # Other
 ## Secure Multiparty Sum
@@ -152,10 +165,10 @@ Algorithm:
 
 Asume, player `c` is supposed to broadcast some integer value `X` to everyone else, without them knowning his identity. Following protocol allows achieve this goal (sort of):
 
-- Each player generates a random int `R[i]`, slats it and broadcasts `Hash(R[i] + Salt[i])`
-- Players run [SMS](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum), where `c` inputs `R[c] + X` and everyone else input `R[i]` and get V as output
-- They reveal `R[i], Salt[i]`
-- Each player computes broadcasted message `X = V - R`, where `R = sum over i R[i]`
+1. Each player generates a random int `R[i]`, slats it and broadcasts `Hash(R[i] + Salt[i])`
+2. Players run [SMS](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum), where `c` inputs `R[c] + X` and everyone else input `R[i]` and get V as output
+3. They reveal `R[i], Salt[i]`
+4. Each player computes broadcasted message `X = V - R`, where `R = sum over i R[i]`
 
 NB: If `c` notices that `V-R != c`, that he claims, that someone cheated and game stops. For `c` - no reason to cheat in this protocol, he could've just give another `X` as input
 
