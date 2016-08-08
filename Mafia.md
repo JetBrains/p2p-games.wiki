@@ -37,8 +37,14 @@ In the beginning players agree on set of `Roles`, where `Roles[i]` denote a sing
 Now deck creation appears:
 
 let `N` denote total number of players
+let `M` denote total number of mafia players
 
 Vector of IV is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
 
 - At first there is vector V[0] = (g, g, g, ..., g) - n times on total. Where g is the generator of our elliptic curve
-- player i=1..N takes V[i-1] as input. generates his own vector of n random points X[i], and his cipher key s[i]. Then he outputs V[i] = s[i]\(V[i-1] * X[i])
+- player i=1..N takes V[i-1] as input. generates his own vector of n random numbers X[i], and his cipher key s[i](Integer). Then he outputs V[i] = s[i]\(V[i-1] * X[i])
+
+Player N outputs V[N] = sX, where s - is multiplication s[1]*s[1]...s[N], and X is a vector of random points on the curve
+
+Now we shuffle roles: Initial vector of roles is (Roles[0] - repeated M times, Roles[1], Roles[2], .. Roles[N-M+1])
+NB: if at least one player was honest, noone can restore 
