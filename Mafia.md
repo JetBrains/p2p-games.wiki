@@ -46,5 +46,6 @@ Vector of IV is created (process resembles [this protocol](https://github.com/Je
 
 Player N outputs V[N] = sX, where s - is multiplication s[1]*s[1]...s[N], and X is a vector of random points on the curve
 
-Now we shuffle roles: Initial vector of roles is (Roles[0] - repeated M times, Roles[1], Roles[2], .. Roles[N-M+1])
+Now we shuffle roles: Initial vector of roles is 
+`R = (Roles[0] - repeated M times, Roles[1], Roles[2], .. Roles[N-M+1])`
 NB: if at least one player was honest, noone can restore 
