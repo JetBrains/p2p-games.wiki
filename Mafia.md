@@ -88,9 +88,9 @@ Now a circular communication is performed, computing two vectors:
 
 - In the beginning `A[0] = B[0] = () - empty`
 - User `i` ferforms following actions:
-    1. Appends `R[i]` to the A[i-1]
+    1. Appends `R[i]` to the `A[i-1]`
     2. Appends to the `B[i-1]` value `(Id[i], Id[i], ... Id[i]) - Id[i] repeaten N times`
     3. picks random encryption key `s[i]`
     4. Encrypts everything in A[i], B[i] with s[i]
 
-After this step we have two vector of length `N^2`. 
+After this step we have two vector of length `N^2`. In each vector values `iN..(i+1)N-1` are encrypted with `s[i]s[i+1]...s[N]`
