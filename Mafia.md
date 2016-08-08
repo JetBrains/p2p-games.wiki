@@ -41,4 +41,4 @@ let `N` denote total number of players
 Vector of IV is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
 
 - At first there is vector V[0] = (g, g, g, ..., g) - n times on total. Where g is the generator of our elliptic curve
-- player i=1..N takes V[i-1] as input. generates his own vector of n random points X[i], and his cipher key s[i]. Then he outputs V[i] = s[i](V[i-1] * X[i])
+- player i=1..N takes V[i-1] as input. generates his own vector of n random points X[i], and his cipher key s[i]. Then he outputs V[i] = s[i]\(V[i-1] * X[i])
