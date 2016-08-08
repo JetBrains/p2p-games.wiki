@@ -76,6 +76,9 @@ NB: if at least one player was honest, no one known `X[i]` part of `Card[i]`.
 
 Cards and dealt evenly and all users exchange keys. Now everyone knows his `Role` and `IV`. All mafias have same `IV`.
 
+NB: Better uses different set of keys for `Roles` and for `IV`
+
+
 ### Creating Id's
 Each player creates his own random `Id[i]` - 192-bit random number (approx. order of elliptic curve group).
 
@@ -160,8 +163,23 @@ Mafia should decide whick player to kill.
 
 TODO - there is a more reliable algorithm, but fon now this must suffice
 ### Communication
-Each player, that is mafia holds the same value of [`IV`](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution). 
+Mafia night communication round consists of exchanging short messages and voting untill consensus is found
+
+Each player, that is mafia holds the same value of [`IV`](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution). Which means, that have a common secretm that can now be user to instantiate a symmetric encryption scheme.
+
+For example, they can use byte representation of `IV` as initializion seed of AES algorithm
+
+Now communication round is simple
+- Each mafia must broadcast some 4KB message encrypted with their common key
+- Each non-mafia player must broadcast some sort of comprehended message encrypted with his own public RSA key (i.e current timestamp repeated as many times as possible in 4KB)
+
+Mafia players are able to decode each other's messages and show ther
 ### Voting
+Mafias use [SMSfAEC](https://github.com/JetBrains/p2p-games/wiki/Mafia#secure-multiparty-sum-for-anonymization-on-elliptic-curve-smsfaec) :
+
+Algorithm is run over triples of ints:
+- All innocents input three random values `(r[i][0], r[i][1], r[i][2])`
+- Mafia use this to vote: if `j` is mafia he inputs `(r[j][0] + Id[target], r[j][1] + 2* Id[target], r[j][2] + 3*Id[target])`
 ## Doctor(II)
 After mafia choice is known, doctor can finally publish it's heal target. 
 
