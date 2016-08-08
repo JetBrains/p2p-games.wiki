@@ -113,4 +113,14 @@ After that step each player knows N secrets. But he doesn't know, who do this pa
 NB: there is a possibility, that all of secrets that were given to Detective belong to each player(so he gets sort of 'free check'). But possibility of this about `(N^2 choose N)` which is about 1 in 50000 for five players. If we splet secret in 4N pices - possibility is less then 10^(-28)
 
 
-//TODO
+# Day Phase
+## Comminication Phase
+## Open voting for person to kill
+# Night Phase
+## Doctor(I)
+## Detective
+### Target Choice
+### Role Revealing
+## Mafia
+### Communication
+### Voting
