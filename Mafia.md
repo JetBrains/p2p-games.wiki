@@ -42,7 +42,7 @@ let `M` denote total number of mafia players
 Vector of IV is created (process resembles [this protocol](https://github.com/JetBrains/p2p-games/wiki/Game-Primitives#deck-shuffle-game)):
 
 - At first there is vector `V[0] = (g, g, g, ..., g)` - `N` times on total. Where g is the generator of our elliptic curve
-- player `i=1..N` takes `V[i-1]` as input. generates his own vector of N random numbers `X[i]`, which satisfies following condition:
+- player `i=1..N` takes `V[i-1]` as input. generates his own vector of `N` random numbers `X[i]`, which satisfies following condition:
 
 `X[i][0] = X[i][1] = ... = X[i][M]`
 
@@ -56,7 +56,7 @@ Initial vector of roles is
 
 `R[0] = (Roles[0] - repeated M times, Roles[1], Roles[2], .. Roles[N-M+1])`
 
-each player multiplies R by his values s[i] having R[i]. In the end we have R[N] = sR[0]
+each player multiplies R by his values `s[i]` having `R[i]`. In the end we have `R[N] = sR[0]`
 
 Now a card - is a pair `Card[i] = (R[0][i], X[i])`
 
