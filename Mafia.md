@@ -12,17 +12,18 @@ performed:
 
 Game consists of several rounds. One round can be divided in following phases:
 
-1. [Day Phase]
-    1. [Communication Phase]
-    2. [Open voting for person to kill]
-2. [Night Phase]
-    1. [Doctor(I)]
-    2. [Detective]
-        1. [Target Choice]
-        2. [Role revealing]
-    3. [Mafia]
-        1. [Communication]
-        2. [Voting]
+1. [Day Phase](https://github.com/JetBrains/p2p-games/wiki/Mafia#day-phase)
+    1. [Communication Phase](https://github.com/JetBrains/p2p-games/wiki/Mafia#comminication-phase)
+    2. [Open voting for person to kill](https://github.com/JetBrains/p2p-games/wiki/Mafia#open-voting-for-person-to-kill)
+2. [Night Phase](https://github.com/JetBrains/p2p-games/wiki/Mafia#night-phase)
+    1. [Doctor(I)](https://github.com/JetBrains/p2p-games/wiki/Mafia#doctori)
+    2. [Detective](https://github.com/JetBrains/p2p-games/wiki/Mafia#detective)
+        1. [Target Choice](https://github.com/JetBrains/p2p-games/wiki/Mafia#target-choice)
+        2. [Role revealing](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-revealing)
+    3. [Mafia](https://github.com/JetBrains/p2p-games/wiki/Mafia#mafia-1)
+        1. [Communication](https://github.com/JetBrains/p2p-games/wiki/Mafia#communication)
+        2. [Voting](https://github.com/JetBrains/p2p-games/wiki/Mafia#voting)
+    4. [Doctor(II)]
 3. [Round results]
 
 ## Game Initialization
