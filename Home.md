@@ -8,4 +8,4 @@ Here you can find list of supported (table-)top-level games
 * [Preference](https://github.com/JetBrains/p2p-games/wiki/Preferans)
 * Durak(google it)
 * Cheat(Game)
-* Mafia(Card game, not the PC one =))
+* [Mafia](https://github.com/JetBrains/p2p-games/wiki/Mafia)
