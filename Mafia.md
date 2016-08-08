@@ -88,8 +88,8 @@ Now a circular communication is performed, computing two vectors:
 
 - In the beginning `A[0] = B[0] = () - empty`
 - User `i` performs following actions:
-    1. Appends `R[i]` to the `A[i-1]`
-    2. Appends to the `B[i-1]` value `(Id[i], Id[i], ... Id[i]) - Id[i] repeaten N times`
+    1. Appends `R[i]g` to the `A[i-1]`
+    2. Appends to the `B[i-1]` value `(Id[i]g, Id[i]g, ... Id[i]g) - Id[i]g repeated N times`. 
     3. picks random encryption key `s[i]`
     4. Encrypts everything in A[i], B[i] with s[i]
 
@@ -108,6 +108,9 @@ Vector `TK` - basically encrypts all ids with keys only known to the detective. 
 
 Now we treat these secretes as cards and shuffle vector of pairs `S[i] = (C[i], D[i])` the same way as we did with roles [here](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution) .  These secretes are dealt evenly among players (`N` to each player).
 
+After that step each player knows N secrets. But he doesn't know, who do this parts belong to: he known only points `Id[i] * K[i] * g`
+
 NB: there is a possibility, that all of secrets that were given to Detective belong to each player(so he gets sort of 'free check'). But possibility of this about `(N^2 choose N)` which is about 1 in 50000 for five players. If we splet secret in 4N pices - possibility is less then 10^(-28)
+
 
 //TODO
