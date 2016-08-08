@@ -64,8 +64,8 @@ except following:
 
 During cascaded shuffling each player not only encrypts card with a new keys s'[i], but also decrypts with key s[i]. 
 
-**** NB: if at least one player was honest, after this we get a shuffled deck of cards, `Card[i]` is encrypted with N keys, split evenly among N players. 
+NB: if at least one player was honest, after this we get a shuffled deck of cards, `Card[i]` is encrypted with N keys, split evenly among N players. 
 
-**** NB: if at least one player was honest, no one known X[i] part of Card[i]. 
+NB: if at least one player was honest, no one known X[i] part of Card[i].
 
 Cards and dealt evenly and all users exchange keys. Now everyone knows his Role and IV. All mafias have same IV.
