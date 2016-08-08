@@ -8,7 +8,7 @@ performed:
 1. [RSA handshakes](https://github.com/JetBrains/p2p-games/wiki/Mafia#rsa-handshakes)
 2. [Role distribution](https://github.com/JetBrains/p2p-games/wiki/Mafia#role-distribution)
 3. [Creating Id's](https://github.com/JetBrains/p2p-games/wiki/Mafia#creating-ids)
-4. [Sharing secrets]
+4. [Sharing secrets](https://github.com/JetBrains/p2p-games/wiki/Mafia#sharing-secrets)
 
 Game consists of several rounds. One round can be divided in following phases:
 
@@ -76,3 +76,21 @@ Cards and dealt evenly and all users exchange keys. Now everyone knows his Role 
 Each player creates his own random `Id[i]` - 192-bit random number (approx. order of elliptic curve group)
 
 ### Sharing secrets
+each player creates his own secret value `t[i]` - denoting, whether he is a mafia or not:
+- `t[i] = Id[i]` if player is not mafia
+- `t[i] = 2Id[i]` otherwise
+
+Now player `i` splits `t[i]` into a shared secret: Random vector `R[i]`, so, that 
+
+`sum over j of R[i][j] = t[i]`
+
+Now a circular communication is performed, computing two vectors: 
+
+- In the beginning `A[0] = B[0] = () - empty`
+- User `i` ferforms following actions:
+    1. Appends `R[i]` to the A[i-1]
+    2. Appends to the `B[i-1]` value `(Id[i], Id[i], ... Id[i]) - Id[i] repeaten N times`
+    3. picks random encryption key `s[i]`
+    4. Encrypts everything in A[i], B[i] with s[i]
+
+After this step we have two vector of length `N^2`. 
