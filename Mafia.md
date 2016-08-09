@@ -51,7 +51,7 @@ Vector of `IV` is created (process resembles [this protocol](https://github.com/
 
     `X[i][0] = X[i][1] = ... = X[i][M]`
 
-    and his cipher key `s[i]`(Integer). Then he outputs `V[i] = s[i]\(V[i-1] * X[i])`
+    and his cipher key `s[i]`(Integer). Then he outputs `V[i] = s[i] (V[i-1] * X[i])`
 
 Player `N` outputs `V[N] = sX`, where s - is multiplication `s[1]*s[1]...s[N]`, and X is a vector of random points on the curve
 
