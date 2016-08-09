@@ -53,7 +53,7 @@ Vector of `IV` is created (process resembles [this protocol](https://github.com/
 
     and his cipher key `s[i]`(Integer). Then he outputs `V[i] = s[i] (V[i-1] * X[i])`
 
-Player `N` outputs `V[N] = sX`, where s - is multiplication `s[1]*s[1]...s[N]`, and X is a vector of random points on the curve
+Player `N` outputs `V[N] = sX`, where `s` - is multiplication `s[1]*s[1]...s[N]`, and X is a vector of random points on the curve
 
 Now we shuffle roles: 
 
@@ -61,7 +61,7 @@ Initial vector of roles is
 
 - `R[0] = (Roles[0] - repeated M times, Roles[1], Roles[2], .. Roles[N-M+1])`
 
-- each player multiplies R by his values `s[i]` having `R[i]`. In the end we have `R[N] = sR[0]`
+- each player multiplies `R[i-1]` by his values `s[i]` having `R[i]`. In the end we have `R[N] = sR[0]`
 
 Now a card - is a pair `Card[i] = (R[0][i], X[i])`
 
