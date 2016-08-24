@@ -53,6 +53,8 @@ Vector of `IV` is created (process resembles [this protocol](https://github.com/
 
     and his cipher key `s[i]`(Integer) and by his vector `R[i]` which. Then he outputs `V[i] = s[i] (V[i-1] * X[i])`
 
+   also second vector of `R` keys encrypted with s[i] is formed
+
 Player `N` outputs `V[N] = sX`, where `s` - is multiplication `s[1]*s[1]...s[N]`, and X is a vector of random points on the curve
 
 Now we shuffle roles: 
