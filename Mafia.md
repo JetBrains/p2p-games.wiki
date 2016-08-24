@@ -51,7 +51,7 @@ Vector of `IV` is created (process resembles [this protocol](https://github.com/
 
     `X[i][0] = X[i][1] = ... = X[i][M]`
 
-    and his cipher key `s[i]`(Integer). Then he outputs `V[i] = s[i] (V[i-1] * X[i])`
+    and his cipher key `s[i]`(Integer) and by his vector `R[i]` which. Then he outputs `V[i] = s[i] (V[i-1] * X[i])`
 
 Player `N` outputs `V[N] = sX`, where `s` - is multiplication `s[1]*s[1]...s[N]`, and X is a vector of random points on the curve
 
@@ -74,7 +74,7 @@ NB: if at least one player was honest, after this we get a shuffled deck of card
 
 NB: if at least one player was honest, no one known `X[i]` part of `Card[i]`.
 
-Cards and dealt evenly and all users exchange keys. Now everyone knows his `Role` and `IV`. All mafias have same `IV`.
+Cards and dealt evenly and all users exchange keys. Now everyone knows his `Role` and `IV`. Now each player broadcasts his `R[i]`. with
 
 NB: Better uses different set of keys for `Roles` and for `IV`
 
